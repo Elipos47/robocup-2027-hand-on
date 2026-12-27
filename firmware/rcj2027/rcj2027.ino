@@ -11,7 +11,7 @@
   Documento: docs/architecture/SERIAL_PROTOCOL.md
 
   ATTENZIONE: la configurazione attuale abilita il movimento solo per il
-  line following F0 (PWM_MAX=130, watchdog 1000 ms). Dopo le prove
+  line following F0 (PWM_MAX=255, watchdog 1000 ms). Dopo le prove
   ripristinare i valori sicuri (false, 0, 0). Non sono valori di gara.
 */
 
@@ -37,11 +37,12 @@ const uint8_t PIN_ECHO = 26;
 const bool INVERT_A = true;
 const bool INVERT_B = true;
 
-// Configurazione per line following F0 (LOW_SPEED_CONFIG, pwm_max=130).
-// Il controller di linea non supera 130; il firmware rifiuta valori maggiori.
+// Configurazione per line following F0 (watchdog misurato a banco).
+// PWM_MAX=255 e' il valore operativo scelto e resta il limite hardware;
+// il controller di linea ha il proprio limite software in LOW_SPEED_CONFIG.
 // Dopo le prove ripristinare i valori sicuri: false, 0, 0.
 const bool BENCH_MOTION_ENABLED = true;
-const uint8_t PWM_MAX = 130;                  // limite hardware line following
+const uint8_t PWM_MAX = 255;                  // valore operativo scelto
 const unsigned long WATCHDOG_TIMEOUT_MS = 1000;  // misurato a banco
 const bool SERVO_ENABLED = false;
 

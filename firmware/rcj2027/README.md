@@ -52,18 +52,18 @@ Configurazione attuale in `rcj2027.ino` per il line following F0:
 
 ```cpp
 const bool BENCH_MOTION_ENABLED = true;
-const uint8_t PWM_MAX = 130;
+const uint8_t PWM_MAX = 255;
 const unsigned long WATCHDOG_TIMEOUT_MS = 1000;
 ```
 
-`PWM_MAX = 130` corrisponde a `LOW_SPEED_CONFIG.pwm_max`: il controller di linea comanda
-valori tra 70 e 130, quindi il firmware accetta tutti i comandi del seguilinea e rifiuta
-con `E,BAD_RANGE` eventuali valori oltre 130. Se si alza `--pwm-limit` oltre 130 va alzato
-anche `PWM_MAX`. `WATCHDOG_TIMEOUT_MS = 1000` e' l'unico timeout misurato a banco
-(stop a 1004,9-1008,3 ms, B0). Dopo le prove ripristinare la configurazione sicura.
+`PWM_MAX = 255` e' il valore operativo scelto (come `OPERATIONAL_CONFIG.pwm_max`) e resta il
+limite hardware del firmware. Il limite dei comandi del seguilinea (70-130 con
+`LOW_SPEED_CONFIG`) e' nel controller software, non nel firmware. `WATCHDOG_TIMEOUT_MS = 1000`
+e' l'unico timeout misurato a banco (stop a 1004,9-1008,3 ms, B0). Dopo le prove ripristinare la
+configurazione sicura.
 
-I valori `PWM_MAX` e `WATCHDOG_TIMEOUT_MS` non sono definitivi di gara: vanno registrati
-in `docs/MEASUREMENT_LOG.md` quando scelti come definitivi.
+`PWM_MAX` e `WATCHDOG_TIMEOUT_MS` non sono valori di fallback: vanno passati esplicitamente e
+registrati in `docs/MEASUREMENT_LOG.md`.
 
 ## Montaggio IMU
 

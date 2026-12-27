@@ -154,9 +154,8 @@ python3 -m rcj2027.diagnostics line-live \
 
 `--drive` senza `--confirm-motion` viene rifiutato. La prima prova va fatta a ruote sollevate,
 poi su una linea retta a terra con operatore pronto a fermare. Il firmware deve avere
-`BENCH_MOTION_ENABLED=true`, `PWM_MAX` almeno pari a `--pwm-limit` (130 con
-`LOW_SPEED_CONFIG`) e watchdog 1000 ms; dopo la prova ricaricare il firmware sicuro. Dettagli
-e criteri in `docs/testing/F0_LOW_SPEED_LINE_FOLLOW.md`.
+`BENCH_MOTION_ENABLED=true`, `PWM_MAX=255` e watchdog 1000 ms; dopo la prova ricaricare il
+firmware sicuro. Dettagli e criteri in `docs/testing/F0_LOW_SPEED_LINE_FOLLOW.md`.
 
 Primo esito a terra (2026-11-15): PASS qualitativo a `cruise=100`, con micro-scatti rari;
 offset stabile ~65 px e avvio camera lento da verificare. Il firmware sicuro e' stato
