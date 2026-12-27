@@ -39,7 +39,8 @@ Apri il Serial Monitor a **115200 baud**.
 
 ## Configurazione di sicurezza
 
-All'inizio di `rcj2027.ino`:
+Configurazione sicura di riferimento (movimento disabilitato: `D` risponde
+`E,MOTION_DISABLED`, mentre `X` funziona sempre):
 
 ```cpp
 const bool BENCH_MOTION_ENABLED = false;
@@ -47,20 +48,22 @@ const uint8_t PWM_MAX = 0;                 // 0 = disabilitato
 const unsigned long WATCHDOG_TIMEOUT_MS = 0;  // 0 = disabilitato
 ```
 
-Con questi valori il movimento e' disabilitato: `D` risponde `E,MOTION_DISABLED`, mentre `X`
-funziona sempre. Non sono valori di fallback.
-
-Per il test di banco B0 si possono impostare valori espliciti e temporanei:
+Configurazione attuale in `rcj2027.ino` per il line following F0:
 
 ```cpp
 const bool BENCH_MOTION_ENABLED = true;
-const uint8_t PWM_MAX = 150;
+const uint8_t PWM_MAX = 130;
 const unsigned long WATCHDOG_TIMEOUT_MS = 1000;
 ```
 
-`PWM_MAX = 150` e `WATCHDOG_TIMEOUT_MS = 1000` sono valori di prova, non definitivi. Il valore
-finale di `pwm_max` e il timeout del watchdog vanno scelti dopo la misura e registrati in
-`docs/MEASUREMENT_LOG.md`.
+`PWM_MAX = 130` corrisponde a `LOW_SPEED_CONFIG.pwm_max`: il controller di linea comanda
+valori tra 70 e 130, quindi il firmware accetta tutti i comandi del seguilinea e rifiuta
+con `E,BAD_RANGE` eventuali valori oltre 130. Se si alza `--pwm-limit` oltre 130 va alzato
+anche `PWM_MAX`. `WATCHDOG_TIMEOUT_MS = 1000` e' l'unico timeout misurato a banco
+(stop a 1004,9-1008,3 ms, B0). Dopo le prove ripristinare la configurazione sicura.
+
+I valori `PWM_MAX` e `WATCHDOG_TIMEOUT_MS` non sono definitivi di gara: vanno registrati
+in `docs/MEASUREMENT_LOG.md` quando scelti come definitivi.
 
 ## Montaggio IMU
 

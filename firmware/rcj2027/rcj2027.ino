@@ -10,9 +10,9 @@
   Protocollo: frame ASCII <payload>*<HH>\n, checksum XOR.
   Documento: docs/architecture/SERIAL_PROTOCOL.md
 
-  ATTENZIONE: il movimento e' disabilitato per default. Per la prova di
-  banco B0 impostare BENCH_MOTION_ENABLED a true e valori espliciti di
-  PWM_MAX e WATCHDOG_TIMEOUT_MS. Non sono valori definitivi.
+  ATTENZIONE: la configurazione attuale abilita il movimento solo per il
+  line following F0 (PWM_MAX=130, watchdog 1000 ms). Dopo le prove
+  ripristinare i valori sicuri (false, 0, 0). Non sono valori di gara.
 */
 
 #include <Arduino.h>
@@ -37,10 +37,12 @@ const uint8_t PIN_ECHO = 26;
 const bool INVERT_A = true;
 const bool INVERT_B = true;
 
-// Configurazione di banco. Il default e' movimento disabilitato.
-const bool BENCH_MOTION_ENABLED = false;
-const uint8_t PWM_MAX = 0;                 // 0 = disabilitato
-const unsigned long WATCHDOG_TIMEOUT_MS = 0;  // 0 = disabilitato
+// Configurazione per line following F0 (LOW_SPEED_CONFIG, pwm_max=130).
+// Il controller di linea non supera 130; il firmware rifiuta valori maggiori.
+// Dopo le prove ripristinare i valori sicuri: false, 0, 0.
+const bool BENCH_MOTION_ENABLED = true;
+const uint8_t PWM_MAX = 130;                  // limite hardware line following
+const unsigned long WATCHDOG_TIMEOUT_MS = 1000;  // misurato a banco
 const bool SERVO_ENABLED = false;
 
 const unsigned long STATUS_PERIOD_MS = 100;

@@ -33,7 +33,8 @@ tarati sul campo: servono solo per la prima prova.
   premere `q`/`ESC`.
 - `--confirm-motion` e' obbligatorio: senza il flag il comando si rifiuta di partire.
 - Il controller restituisce zero e invia `X` quando la linea non e' piu' confermata.
-- Il firmware deve avere `BENCH_MOTION_ENABLED=true`, `PWM_MAX=255` e watchdog 1000 ms.
+- Il firmware deve avere `BENCH_MOTION_ENABLED=true`, `PWM_MAX` almeno pari a `--pwm-limit`
+  (130 con `LOW_SPEED_CONFIG`; nella run registrata era 255) e watchdog 1000 ms.
   Dopo la prova ricaricare `firmware/rcj2027` sicuro.
 
 ## Comandi
