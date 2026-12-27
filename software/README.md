@@ -135,10 +135,10 @@ python3 -m rcj2027.diagnostics line-live --http-port 8080 --duration 10
 python3 -m rcj2027.diagnostics line-live --preview --debug-overlay --duration 0
 ```
 
-## Line following a bassa velocita'
+## Line following
 
-`line_control.py` contiene `LOW_SPEED_CONFIG`: `pwm_max=130`, `cruise=100`,
-`max_correction=30`, guadagni provvisori. `LineFollower` invia i comandi del controller alla
+`line_control.py` contiene `LOW_SPEED_CONFIG`: `pwm_max=255`, `cruise=200`,
+`max_correction=80`, guadagni provvisori. `LineFollower` invia i comandi del controller alla
 `RobotSession` a circa 10 Hz, ferma i motori quando la linea non e' confermata e chiude con
 `X`.
 
@@ -147,7 +147,7 @@ cd software
 python3 -m rcj2027.diagnostics line-live \
   --drive --confirm-motion \
   --port /dev/ttyACM0 \
-  --cruise 100 --max-correction 30 --pwm-limit 130 \
+  --cruise 200 --max-correction 80 --pwm-limit 255 \
   --duration 0 --countdown 5 --preview \
   --run-id f0-line-follow-001
 ```
@@ -159,7 +159,8 @@ firmware sicuro. Dettagli e criteri in `docs/testing/F0_LOW_SPEED_LINE_FOLLOW.md
 
 Primo esito a terra (2026-11-15): PASS qualitativo a `cruise=100`, con micro-scatti rari;
 offset stabile ~65 px e avvio camera lento da verificare. Il firmware sicuro e' stato
-ripristinato.
+ripristinato. Quella run uso' `pwm_max=130`, `cruise=100`, `max_correction=30`; la
+configurazione attuale e' `pwm_max=255`, `cruise=200`, `max_correction=80`.
 
 ## Uso da Thonny
 

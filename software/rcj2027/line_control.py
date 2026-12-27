@@ -145,15 +145,14 @@ class LineController:
         )
 
 
-# Configurazione provvisoria per il primo line following a bassa velocita'.
-# Il PWM minimo misurato a vuoto e' 65 (ruota destra, molto lenta); cruise=100
-# e max_correction=30 tengono entrambe le ruote tra 70 e 130.
+# Configurazione attuale del line following: 200/80/255.
+# I guadagni restano provvisori e vanno tarati sul campo.
 LOW_SPEED_CONFIG = LineControlConfig(
-    pwm_max=130,
-    cruise=100,
+    pwm_max=255,
+    cruise=200,
     k_offset=0.35,
     k_heading=1.5,
-    max_correction=30,
+    max_correction=80,
     offset_deadband_px=3.0,
     heading_deadband_deg=1.0,
 )

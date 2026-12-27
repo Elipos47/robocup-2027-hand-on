@@ -218,8 +218,9 @@ contiene il codice applicativo del progetto precedente.
 - Fatto: PWM minimo a vuoto (2026-11-15): sotto 65 nessuna rotazione continua; a 65 la ruota
   destra parte molto lentamente (`software/logs/pwm-min-001.jsonl`, `pwm-min-002.jsonl`).
   Misura provvisoria, soglia sinistra non isolata, nessun cm/s.
-- Fatto: `line-live --drive` con `LineFollower` e `LOW_SPEED_CONFIG` (cruise 100,
-  max_correction 30, pwm_max 130): gate `--confirm-motion`, stop su linea persa e stop `X`
+- Fatto: `line-live --drive` con `LineFollower` e `LOW_SPEED_CONFIG` (prima prova: cruise
+  100, max_correction 30, pwm_max 130; configurazione attuale: cruise 200, max_correction
+  80, pwm_max 255): gate `--confirm-motion`, stop su linea persa e stop `X`
   alla chiusura. Procedura in `docs/testing/F0_LOW_SPEED_LINE_FOLLOW.md`.
 - Fatto: primo line following a terra (2026-11-15, `f0-line-follow-ground-001`): PASS
   qualitativo a cruise 100. 155 frame in 10,01 s, 134/155 trovate, 153/155 confermate, 69

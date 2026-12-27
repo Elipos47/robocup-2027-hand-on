@@ -156,13 +156,19 @@ class LineControllerTests(unittest.TestCase):
             with self.assertRaises(LineControlError):
                 LineControlConfig(**kwargs)
 
-    def test_low_speed_config_keeps_both_wheels_above_minimum(self) -> None:
+    def test_low_speed_config_keeps_commands_in_range(self) -> None:
         controller = LineController(LOW_SPEED_CONFIG)
         command = controller.update(track(offset=1000.0, heading=90.0))
 
         self.assertEqual(command.state, "FOLLOW")
-        self.assertGreaterEqual(min(command.left, command.right), 70)
-        self.assertLessEqual(max(command.left, command.right), 130)
+        self.assertEqual(command.left, 255)
+        self.assertEqual(command.right, 120)
+
+    def test_low_speed_config_center_command(self) -> None:
+        controller = LineController(LOW_SPEED_CONFIG)
+        command = controller.update(track(offset=0.0, heading=0.0))
+
+        self.assertEqual((command.left, command.right), (200, 200))
 
     def test_cli_dry_run_reads_log(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -248,7 +254,7 @@ class LineFollowerTests(unittest.TestCase):
         follower.update(track(), now=0.05)
         follower.update(track(), now=0.11)
 
-        self.assertEqual(session.drives, [(100, 100), (100, 100)])
+        self.assertEqual(session.drives, [(200, 200), (200, 200)])
         self.assertEqual(follower.commands_sent, 2)
 
     def test_stops_once_when_line_is_lost_and_resumes(self) -> None:

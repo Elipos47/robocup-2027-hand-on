@@ -4,8 +4,8 @@ Apri questo file in Thonny, imposta `CONFIRM_MOTION = True` solo quando il robot
 e' sulla linea, le ruote sono libere di muoversi e un operatore puo' fermarlo,
 poi premi Run.
 
-La configurazione predefinita e' quella provvisoria di `LOW_SPEED_CONFIG`:
-cruise 100, correzione massima 30, limite 130. Non e' tarata sul campo.
+La configurazione predefinita e' quella di `LOW_SPEED_CONFIG`:
+cruise 200, correzione massima 80, limite 255. Non e' tarata sul campo.
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ SIZE = "1280x720"
 DRIVE = True                 # invia i comandi ai motori
 CONFIRM_MOTION = False       # metti True solo con robot pronto e operatore presente
 PORT = "/dev/ttyACM0"
-CRUISE = 100
-MAX_CORRECTION = 30
-PWM_LIMIT = 130
+CRUISE = 200
+MAX_CORRECTION = 80
+PWM_LIMIT = 255
 CONTROL_INTERVAL = 0.1
 COUNTDOWN_S = 5.0
 # ---------------------------------------------------------------------------
